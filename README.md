@@ -7,7 +7,7 @@ Two guides for R analysis projects in infectious-disease epidemiology, kept in o
 | [R Code Style Guide](R_CODE_STYLE_GUIDE.md) | How should a piece of code read? |
 | [Repo Practice Guide](REPO_PRACTICE_GUIDE.md) | How is the project built and kept healthy? |
 
-The R guide covers what happens inside a `.R` file or a Quarto chunk: layout, comments, names, grammar, functions, console output and plots. The repo guide covers everything around the code: the documentation hierarchy, folder layout, inputs and outputs, running, reproducibility, tests, git and upkeep.
+The R guide covers what happens inside a `.R` file or a Quarto chunk: layout, comments, names, grammar, functions, console output and plots. The repo guide covers everything around the code: the documentation hierarchy, analysis protocols, folder layout, inputs and outputs, running, reproducibility, tests, git and upkeep.
 
 ![The project brief links across to the guides and down to part pages and script headers; every page links back up](assets/documentation_hierarchy.svg)
 
@@ -20,14 +20,16 @@ The R guide covers what happens inside a `.R` file or a Quarto chunk: layout, co
 | Template | Becomes, in a project | Holds |
 | --- | --- | --- |
 | [project_README.md](templates/project_README.md) | `README.md` | the project brief: aim, objectives and their status, scope, parts and Map |
-| [PART_folder.md](templates/PART_folder.md) | `code/NN_part/PART_NN_part.md` | one part's status, scripts in run order, and what the part needs |
+| [PART_folder.md](templates/PART_folder.md) | `code/NN_part/PART_NN_part.md` | one part's status, what it needs, its generated script table and its terms |
 | [DATA_REGISTER.md](templates/DATA_REGISTER.md) | `data/DATA_REGISTER.md` | provenance, access, licence and personal data, per source |
 | [plan_objective.md](templates/plan_objective.md) | `documentation/plan_<objective>.md` | the owner's plan for one objective: headings only, left empty for the owner |
+| [protocol_step.md](templates/protocol_step.md) | `documentation/protocol_<step>.md` | one analysis step's protocol: its status (feasibility or version N), results and versions |
 | [open_questions.md](templates/open_questions.md) | `documentation/open_questions.md` | decisions that wait for the owner, with the facts each depends on |
 | [GUIDES.md](templates/GUIDES.md) | `documentation/guides/GUIDES.md` | links to these guides, the version followed and the date last checked |
 | [script_header.R](templates/script_header.R) | the top of every run script | Purpose, Inputs, Outputs, Run and Part lines |
 | [function_file_header.R](templates/function_file_header.R) | the top of every function file | Purpose, Sourced by and Part lines, and Outputs when its functions write |
-| [test-repo-health.R](templates/test-repo-health.R) | `tests/testthat/test-repo-health.R` | checks that links resolve, environment variables are listed, scripts name their path |
+| [update_indexes.R](templates/update_indexes.R) | `update_indexes.R` | regenerates the brief's page index and each part page's script table from page titles and script headers |
+| [test-repo-health.R](templates/test-repo-health.R) | `tests/testthat/test-repo-health.R` | five checks: links resolve, indexes are current, Sourced by lines are true, environment variables are listed, nothing tracked is ignored or over 50 MB |
 | [Rprofile](templates/Rprofile) | `.Rprofile` | the dated P3M snapshot for the machine's distribution, then renv |
 | [lintr](templates/lintr) | `.lintr` | lint rules that suit a repo of sourced scripts |
 | [gitignore](templates/gitignore) | `.gitignore` | session files, the renv library, run manifests, regenerated outputs, private inputs |

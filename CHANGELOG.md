@@ -2,6 +2,75 @@
 
 Each release is a git tag. Under each version, "Projects" says what a project that follows the previous version should do.
 
+## v1.2 (2026-12-03)
+
+Feedback from the first project's model-fitting step. Lets an analysis change as its results come in, cuts the paperwork of each change, and generates the lists that were kept by hand. New Must rules are marked **(new Must)**, changed ones **(changed Must)** and removed ones **(removed)**.
+
+- **Repo Practice Guide:**
+  - A seventh principle, "Analyses learn in the open", and a new section "Analysis protocols: feasibility, then versions":
+    - a protocol page per analysis step **(new Must)**;
+    - a feasibility phase, in which only the current page is kept and nothing is committed to output/ **(new Must)**;
+    - feasibility ends with version 1 once the step runs and its checks pass, and version 1 says which estimates had been seen **(new Must)**;
+    - a new version for any change to the estimand, the data, the primary model or a decision rule, allowed after results with a one-line reason **(new Must)**;
+    - other changes are dated amendments in place **(new Must)**;
+    - superseded versions are archived in `documentation/archive/` and cite their tables at a commit **(new Must)**;
+    - one decisions.md entry per version, and none for feasibility or technical amendments **(new Must)**;
+    - feasibility notes and a constants file per step are new Prefer rules.
+
+    This replaces "fix the protocol before the first result" and its tag **(removed)**; a protocol tag is now optional.
+  - Plans and decisions:
+    - owner-level and technical choices are defined;
+    - decisions.md logs the owner's decisions and only those technical choices that change a result, each saying where it was taken and transcribed in the same session **(changed Must)**;
+    - entries no longer carry a commit hash.
+  - Generated indexes:
+    - a root `update_indexes.R` writes the brief's page index and each part page's script table **(new Must)**;
+    - the Map keeps hand-written rows only for top folders and root files **(changed Must)**;
+    - part pages no longer list their scripts in run order by hand **(changed Must)**.
+  - Words, numbers and references:
+    - results are written in the reader's words, with a Terms table where code names differ **(new Must)**;
+    - papers are linked by DOI at first mention, with a References section, and references recalled from memory are marked "to check" **(new Must)**;
+    - a result opens with the finding alone (Prefer).
+  - Heavy steps:
+    - a staged runner per heavy step **(new Must)**;
+    - fits are named by step, protocol version and variant and gitignored, and only their summary tables are committed **(new Must)**;
+    - a `protocol` field in each stage's manifest **(new Must)**;
+    - a long stage runs from a frozen copy of its runner (Prefer).
+  - Outputs:
+    - a step's outputs are committed only from a protocol version **(new Must)**;
+    - `output/frozen/` is keyed by step and version instead of by tag **(changed Must)**;
+    - a figure whose only change is in rendering stays unstaged (Prefer).
+  - Reproducibility: a package is added from another platform with `renv::record()` at the snapshot's version (Prefer).
+  - Tests and upkeep:
+    - repo health becomes a fourth layer of checks, cut to five claims that may fail on a branch and must pass before main **(changed Must)**: links resolve, indexes are current, Sourced by lines are true, environment variables are listed, and nothing tracked is gitignored or over 50 MB;
+    - the eight-item list of health checks is removed **(removed)**;
+    - "done" includes running `update_indexes.R` **(changed Must)**;
+    - the pre-report routine checks that each protocol a report draws on is at a version;
+    - the table of signs of decay gains rows for generated indexes, the archive and terms.
+- **R Code Style Guide:**
+  - the Purpose line opens with a one-clause summary, which the generated script table quotes **(new Must)**;
+  - the Sourced by line must be true, and a test checks it **(new Must)**;
+  - lintr is the authority on formatting, styler runs on changed files only, and the template `.lintr` turns off `indentation_linter` **(changed Must)**.
+- **Templates:**
+  - new `protocol_step.md` and `update_indexes.R`;
+  - `test-repo-health.R` is rewritten to the five checks;
+  - the part page has a generated script block and an optional Terms table;
+  - the brief has a generated page index, a pattern for headline findings and DOI references;
+  - the plan page's Protocol section lists the protocol pages;
+  - `.gitignore` names fits by version and keeps feasibility outputs out;
+  - `.lintr` turns off `indentation_linter`;
+  - the header templates open Purpose with the summary clause;
+  - `GUIDES.md` links v1.2.
+
+Projects: to move a project to v1.2:
+
+1. Copy `update_indexes.R` to the root, put the two generated blocks in place of the hand-kept lists (the page index in README.md, the scripts table in each part page), and run it.
+2. Open each Purpose line with a one-clause summary.
+3. Replace `test-repo-health.R` with the new template and fix what it finds, stale Sourced by lines above all.
+4. Add `indentation_linter = NULL` to `.lintr`.
+5. Give each analysis step its page `documentation/protocol_<step>.md`, and archive any superseded version whose results still sit on a page.
+6. Name fits by step and version, and add the `protocol` field to each staged runner's manifest.
+7. Update the version, links and date in `GUIDES.md`.
+
 ## v1.1 (2026-11-19)
 
 Feedback from the first project built to v1.0. New Must rules are marked **(new Must)**; changed ones **(changed Must)**.

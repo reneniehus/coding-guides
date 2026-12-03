@@ -1,7 +1,8 @@
 # ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 ### <What these functions do, in plain words> ################################
 # ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-# Purpose:    <why these functions exist; one or two lines>
+# Purpose:    <what they are for, in one clause the part page quotes>; <why they exist, in a
+#             line or two>
 # Sourced by: <the file that sources this one>; defines <function_one()> and
 #             <function_two()>; a continuation line starts with a word, never a bare call
 # Outputs:    <only if it defines stage functions that write (write_*, draw_*): each

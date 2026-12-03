@@ -2,8 +2,8 @@ Up: [project brief](../README.md)
 
 # Plan, objective <N>: <the objective, as worded in the brief>
 
-*Written by the owner. Until then every section stays empty: whoever builds the repo adds no
-plan, option or recommendation here. Decisions that wait for the owner, with the facts they
+*Written by the owner. Until then every section above Protocol stays empty: whoever builds the
+repo adds no plan, option or recommendation here. Decisions that wait for the owner, with the facts they
 depend on, are on [open_questions.md](open_questions.md); the data in place are on the part
 page, [code/<NN_part>](../code/<NN_part>/PART_<NN_part>.md).*
 
@@ -29,6 +29,5 @@ page, [code/<NN_part>](../code/<NN_part>/PART_<NN_part>.md).*
 
 ## Protocol
 
-<Filled in when the owner fixes the plan: date, the decisions.md entries, and the tag
-protocol-YYYY-MM-DD-objective<N>. Later changes get a dated decisions.md entry saying they
-were made after results were seen.>
+<The protocol pages that implement this plan, one per analysis step
+(documentation/protocol_<step>.md), with their status: feasibility or version N.>
