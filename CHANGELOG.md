@@ -6,6 +6,41 @@ Each release is a git tag. Under each version, "Projects" says what a project th
 
 Feedback from the first project's model-fitting step. Lets an analysis change as its results come in, cuts the paperwork of each change, and generates the lists that were kept by hand. New Must rules are marked **(new Must)**, changed ones **(changed Must)** and removed ones **(removed)**.
 
+- **Both guides, about half as long** (from about 21 800 to 10 400 words):
+  - rules that said the same thing are merged;
+  - examples and code that the templates already hold are cut;
+  - the core that every project follows now opens the Repo Practice Guide;
+  - old code is brought in line when it is next touched, not in a sweep.
+- **Loosened from Must to Prefer, Repo Practice Guide:**
+  - the fixed set of documentation pages, and their naming;
+  - Quarto for reports;
+  - lowercase file names, and Stan models in stan/;
+  - loaders verifying vintage manifests;
+  - checking a freeze against as_of;
+  - refresh commands and shell-script headers;
+  - setup warnings about renv and the R version;
+  - one provisioning mechanism, and fallbacks for missing files;
+  - unit tests of error-prone code, and a test with each bug fix;
+  - regression references;
+  - the form of commit messages, and one change per commit.
+- **Loosened from Must to Prefer, R Code Style Guide:**
+  - the order within a run script;
+  - `params` first in stage functions;
+  - the verb_object, UPPER_SNAKE, `is_`, `n_` and abbreviation conventions, and personal aliases;
+  - shape comments, incident comments and the TODO form;
+  - computing kept apart from acting, and a check at the end of settings();
+  - cli for all console output;
+  - the season definition;
+  - `theme_project()`, the palette, shaping rules in captions, a free y scale per country, and ASCII plot text;
+  - tidyverse components, attaching only packages used throughout, and full argument names;
+  - scratch blocks and session state.
+- **Removed:**
+  - the four-questions table, the reader's-questions table, the glossary table and the table of habits owned elsewhere;
+  - the `detail()` and `step()` helpers;
+  - the rules on pluralisation, timing, ISO-week ticks, tidylog and checking package versions;
+  - the copy of `.lintr`, which now lives only in `templates/lintr`;
+  - the pre-commit hook, {targets}, a separate renv profile for heavy packages, and scheduled refresh pull requests.
+
 - **Repo Practice Guide:**
   - A seventh principle, "Analyses learn in the open", and a new section "Analysis protocols: feasibility, then versions":
     - a protocol page per analysis step **(new Must)**;
