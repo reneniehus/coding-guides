@@ -82,7 +82,7 @@ test_that("no tracked file is listed in .gitignore (the private list) or over 50
   expect_equal(tracked[which(sizes_mb > 50)], character(), info = "tracked files over 50 MB")
 })
 
-# Optional: where figure captions are built from a path literal (R Code Style Guide, Anatomy of a script)
+# Optional: where captions are built from a path literal (R Code Style Guide, Anatomy of a script)
 test_that("every fig_*.R and run script names its own path", {
   script_paths <- list.files(
     here::here("code"), pattern = "^(fig|run)_.*\\.R$", recursive = TRUE
